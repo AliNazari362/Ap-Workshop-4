@@ -51,11 +51,15 @@ public class Voting {
     public void vote(Person person) {
         Vote newVote = new Vote(person, LocalDate.now().toString());
         Random random = new Random();
-        int size = choices.size();
-        for (int i = 0; i < size; i++) {
-            int choice = random.nextInt(size + 1);
-            if (choice == size)
-                continue;
+        int size = choices.size(), choice;
+        if (type == 1) {
+            for (int i = 0; i < size; i++) {
+                choice = random.nextInt(2);
+                if (choice == 0)
+                    choices.get(getChoices().get(i)).add(newVote);
+            }
+        } else {
+            choice = random.nextInt(size);
             choices.get(getChoices().get(choice)).add(newVote);
         }
     }
@@ -79,16 +83,19 @@ public class Voting {
     }
 
     public void printVoters() {
-        for (String key : choices.keySet()) {
-            System.out.println(key + " {");
-            Integer i = 0;
-            for (Vote vote : choices.get(key)) {
-                System.out.printf(
-                        "%s) %s (at %s) %s",
-                        i < 10 ? "0" + i.toString() : i,
-                        vote.getVoter(), vote.getDate(),
-                        i == choices.get(key).size() - 1 ? "}" : ",\\n");
+        if (!isAnonymous) {
+            for (String key : choices.keySet()) {
+                System.out.println(key + " {");
+                Integer i = 0;
+                for (Vote vote : choices.get(key)) {
+                    System.out.printf(
+                            "%s) %s (at %s) %s",
+                            i < 10 ? "0" + i.toString() : i,
+                            vote.getVoter(), vote.getDate(),
+                            i == choices.get(key).size() - 1 ? "}" : ",\\n");
+                }
             }
-        }
+        } else
+            System.out.println("result is private...");
     }
 }
