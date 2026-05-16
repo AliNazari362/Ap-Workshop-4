@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.util.Objects;
 
 public class VotingSystem {
 
@@ -46,5 +47,36 @@ public class VotingSystem {
         for (String choice : voting.getChoices()) {
             System.out.println("- " + choice);
         }
+    }
+
+    public void vote(int index, Person voter) {
+        Voting voting = votingList.get(index);
+        if (voting.isAnonymous())
+            voting.vote(voter);
+        else
+            System.out.println("this voting is not anonymous.");
+    }
+
+    public void vote(int index, Person voter, ArrayList<String> choices) {
+        Voting voting = votingList.get(index);
+        if (!voting.isAnonymous()) 
+            voting.vote(voter, choices);
+        else
+            System.out.println("this voting is anonymous.");
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o)
+            return true;
+        if (!(o instanceof VotingSystem))
+            return false;
+        VotingSystem that = (VotingSystem) o;
+        return Objects.equals(getVotingList(), that.getVotingList());
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(getVotingList());
     }
 }
