@@ -13,7 +13,7 @@ public class Voting {
     private boolean isAnonymous;
     private ArrayList<Person> voters;
 
-    public Voting(int type, String question, boolean isAnonymous){
+    public Voting(int type, String question, boolean isAnonymous) {
         this.type = type;
         this.question = question;
         this.isAnonymous = isAnonymous;
@@ -36,25 +36,59 @@ public class Voting {
         return choices;
     }
 
-    public void createChoices(String choice){
+    public void createChoices(String choice) {
         choices.keySet().add(choice);
     }
 
-    public void vote(Person person, ArrayList<String> voterChoices){
+    public void vote(Person person, ArrayList<String> voterChoices) {
+        voters.add(person);
         Vote newVote = new Vote(person, LocalDate.now().toString());
         for (String voterChoice : voterChoices) {
             choices.get(voterChoice).add(newVote);
         }
     }
-    
-    public void vote(Person person){
+
+    public void vote(Person person) {
         Vote newVote = new Vote(person, LocalDate.now().toString());
         Random random = new Random();
         int size = choices.size();
         for (int i = 0; i < size; i++) {
             int choice = random.nextInt(size + 1);
-            if(choice ==size) continue;
+            if (choice == size)
+                continue;
             choices.get(getChoices().get(choice)).add(newVote);
+        }
+    }
+
+    public int getType() {
+        return type;
+    }
+
+    public ArrayList<Person> getVoters() {
+        return voters;
+    }
+
+    public boolean isAnonymous() {
+        return isAnonymous;
+    }
+
+    public void printResult() {
+        for (String key : choices.keySet()) {
+            System.out.println(key + " : " + choices.get(key).size());
+        }
+    }
+
+    public void printVoters() {
+        for (String key : choices.keySet()) {
+            System.out.println(key + " {");
+            Integer i = 0;
+            for (Vote vote : choices.get(key)) {
+                System.out.printf(
+                        "%s) %s (at %s) %s",
+                        i < 10 ? "0" + i.toString() : i,
+                        vote.getVoter(), vote.getDate(),
+                        i == choices.get(key).size() - 1 ? "}" : ",\\n");
+            }
         }
     }
 }
