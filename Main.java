@@ -10,6 +10,7 @@ public class Main {
         Person p3 = new Person("Abbass", "Niki");
         Person p4 = new Person("Niaze", "Sirin");
         Person p5 = new Person("Nazanin", "Fazel");
+        
         System.out.println("test case 1 is running...");
         // ========== TEST 1 - Anonymous (true) ==========
         ArrayList<String> choicesForVoteOne = new ArrayList<String>();
@@ -66,9 +67,9 @@ public class Main {
         System.out.println("====================================================");
         for (int i = 0; i < votingSystem.getVotingList().size(); i++) {
             votingSystem.printVoting(i);
-            System.out.println("print result of voting " + (i + 1));
+            System.out.println("");
             votingSystem.printResults(i);
-            System.out.println("print voters of voting " + (i + 1));
+            System.out.println("");
             votingSystem.printVoters(i);
             System.out.println("====================================================");
         }

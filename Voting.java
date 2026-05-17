@@ -1,5 +1,5 @@
-import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
@@ -12,6 +12,7 @@ public class Voting {
     private HashMap<String, HashSet<Vote>> choices;
     private boolean isAnonymous;
     private ArrayList<Person> voters;
+    private Date timestamp;
 
     public Voting(int type, String question, boolean isAnonymous) {
         this.type = type;
@@ -19,6 +20,7 @@ public class Voting {
         this.isAnonymous = isAnonymous;
         choices = new HashMap<String, HashSet<Vote>>();
         voters = new ArrayList<Person>();
+        timestamp = new Date(System.currentTimeMillis());
     }
 
     public String getQuestion() {
@@ -45,14 +47,14 @@ public class Voting {
 
     public void vote(Person person, ArrayList<String> voterChoices) {
         voters.add(person);
-        Vote newVote = new Vote(person, LocalDate.now().toString());
+        Vote newVote = new Vote(person, timestamp.toString());
         for (String voterChoice : voterChoices) {
             choices.get(voterChoice).add(newVote);
         }
     }
 
     public void vote(Person person) {
-        Vote newVote = new Vote(person, LocalDate.now().toString());
+        Vote newVote = new Vote(person, timestamp.toString());
         Random random = new Random();
         int size = choices.size(), choice;
         if (type == 1) {
@@ -86,6 +88,7 @@ public class Voting {
     }
 
     public void printVoters() {
+        
         if (!isAnonymous) {
             for (String key : choices.keySet()) {
                 System.out.println(key + " : " + choices.get(key).size());
