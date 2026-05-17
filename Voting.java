@@ -17,6 +17,8 @@ public class Voting {
         this.type = type;
         this.question = question;
         this.isAnonymous = isAnonymous;
+        choices = new HashMap<String, HashSet<Vote>>();
+        voters = new ArrayList<Person>();
     }
 
     public String getQuestion() {
@@ -37,7 +39,8 @@ public class Voting {
     }
 
     public void createChoices(String choice) {
-        choices.keySet().add(choice);
+        HashSet<Vote> newHashSet = new HashSet<Vote>();
+        choices.put(choice, newHashSet);
     }
 
     public void vote(Person person, ArrayList<String> voterChoices) {
@@ -85,17 +88,17 @@ public class Voting {
     public void printVoters() {
         if (!isAnonymous) {
             for (String key : choices.keySet()) {
-                System.out.println(key + " {");
+                System.out.println(key + " : " + choices.get(key).size());
                 Integer i = 0;
                 for (Vote vote : choices.get(key)) {
-                    System.out.printf(
-                            "%s) %s (at %s) %s",
-                            i < 10 ? "0" + i.toString() : i,
-                            vote.getVoter(), vote.getDate(),
-                            i == choices.get(key).size() - 1 ? "}" : ",\\n");
+                    System.out.println("" +
+                            (i < 10 ? "0" + (i + 1)
+                                    : (i + 1))
+                            + ") " + vote.getVoter() + "(at " + vote.getDate() + ")");
+                    i++;
                 }
             }
         } else
-            System.out.println("result is private...");
+            System.out.println("result of (" + question + ") is private!");
     }
 }

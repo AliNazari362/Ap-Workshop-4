@@ -1,5 +1,3 @@
-// import java.util.Objects;
-
 public class Vote {
 
     private final Person voter;
